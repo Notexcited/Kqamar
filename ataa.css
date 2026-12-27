@@ -121,8 +121,10 @@ body { color: var(--kq-ink); }
 .s-block--main-slider .swiper-lazy { background-size: cover !important; background-position: center !important; }
 .s-block--main-slider .swiper-lazy::before, .s-block--main-slider .swiper-lazy::after { opacity: 0 !important; }
 @media (max-width: 1023px) {
-  .s-block--main-slider .swiper-slide[data-swiper-slide-index="1"] .swiper-lazy { background-position: 22% center !important; }
-  .s-block--main-slider .swiper-slide[data-swiper-slide-index="1"] .swiper-lazy::after { opacity: 1 !important; background: linear-gradient(to top, rgba(44, 6, 62, .88), rgba(44, 6, 62, .35)) !important; }
+  .s-block--main-slider .swiper-slide[data-swiper-slide-index="1"] .swiper-lazy {
+    background-image: linear-gradient(rgba(44, 6, 62, .72), rgba(44, 6, 62, .80)), url("https://raw.githubusercontent.com/Notexcited/Kqamar/main/images/hero-bundle.jpg") !important;
+    background-position: center, 12% center !important;
+  }
 }
 /* Royal bundle banner: swaps the tall product photo for the wide version */
 .s-block--wide-banner [style*="d20c2b9d"] { background-image: url("https://raw.githubusercontent.com/Notexcited/Kqamar/main/images/banner-royal.jpg") !important; background-size: cover !important; }
