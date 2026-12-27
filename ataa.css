@@ -1,0 +1,21 @@
+/* Ataa theme: pink buttons */
+.btn.btn--primary,
+.s-button-primary:not(.tab-trigger) {
+  background-color: #E91E63 !important;
+  border-color: #E91E63 !important;
+  color: #ffffff !important;
+}
+.btn.btn--outline-primary,
+.s-button-primary-outline {
+  background-color: transparent !important;
+  border-color: #E91E63 !important;
+  color: #E91E63 !important;
+}
+.btn.btn--primary:hover,
+.s-button-primary:not(.tab-trigger):hover,
+.btn.btn--outline-primary:hover,
+.s-button-primary-outline:hover {
+  background-color: #C2185B !important;
+  border-color: #C2185B !important;
+  color: #ffffff !important;
+}
