@@ -1,21 +1,115 @@
-/* Ataa theme: cyan buttons */
-.btn.btn--primary,
-.s-button-primary:not(.tab-trigger) {
-  background-color: #00BCD4 !important;
-  border-color: #00BCD4 !important;
-  color: #06282D !important;
+/* Khaltat Qamar - Ataa theme. Brand purple with blush accents. */
+:root {
+  --kq: #61187c; --kq-dark: #3b0056; --kq-deep: #2c063e; --kq-soft: #8a3fa6;
+  --kq-blush: #fbf4f7; --kq-pink: #f3c9d6; --kq-ink: #2b1a33; --kq-mute: #6d5f74;
+  --kq-r: 22px; --kq-sh: 0 14px 40px rgba(59, 0, 86, .10);
 }
-.btn.btn--outline-primary,
-.s-button-primary-outline {
-  background-color: transparent !important;
-  border-color: #00BCD4 !important;
-  color: #007A8A !important;
+body { color: var(--kq-ink); }
+
+/* Buttons */
+.btn.btn--primary, .s-button-primary:not(.tab-trigger) {
+  background: linear-gradient(135deg, var(--kq-soft), var(--kq) 45%, var(--kq-dark)) !important;
+  border-color: transparent !important; color: #fff !important; border-radius: 999px !important;
+  box-shadow: 0 8px 22px rgba(97, 24, 124, .28); transition: transform .2s, box-shadow .2s;
 }
-.btn.btn--primary:hover,
-.s-button-primary:not(.tab-trigger):hover,
-.btn.btn--outline-primary:hover,
-.s-button-primary-outline:hover {
-  background-color: #26D4EA !important;
-  border-color: #26D4EA !important;
-  color: #06282D !important;
+.btn.btn--outline-primary, .s-button-primary-outline {
+  background: #fff !important; border: 1.5px solid var(--kq) !important; color: var(--kq) !important;
+  border-radius: 999px !important; transition: background-color .2s, color .2s;
 }
+.btn.btn--outline-primary:hover, .s-button-primary-outline:hover { background: var(--kq) !important; color: #fff !important; }
+.btn.btn--primary:hover, .s-button-primary:not(.tab-trigger):hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(97, 24, 124, .36); }
+.btn:focus-visible, .s-button-element:focus-visible, .kq-nav a:focus-visible { outline: 3px solid var(--kq-pink); outline-offset: 2px; }
+
+/* Header: purple strip, white bar, underlined menu */
+.store-header .top-nav { background: var(--kq) !important; color: #fff; position: relative; margin: 0; }
+.store-header { padding: 0; }
+.store-header .top-nav::before { content: ""; position: absolute; inset: 0 -100vw; background: var(--kq); z-index: -1; }
+.store-header .top-nav, .store-header .top-nav a, .store-header .top-nav button, .store-header .top-nav span { color: #fff !important; }
+.store-header .main-nav .main-nav__inner { background: #fff !important; color: var(--kq-ink) !important; border-radius: 0 0 20px 20px; box-shadow: 0 10px 30px rgba(59, 0, 86, .08); }
+.store-header .navbar-brand img { height: 64px !important; width: auto; }
+@media (min-width: 1024px) {
+  .store-header .main-menu > li > a { font-weight: 700; position: relative; color: var(--kq-ink) !important; background: transparent !important; }
+  .store-header .main-menu > li > a::after { content: ""; position: absolute; inset-inline: 14px; bottom: 6px; height: 2px; border-radius: 2px; background: var(--kq); transform: scaleX(0); transition: transform .25s; }
+  .store-header .main-menu > li > a:hover, .store-header .main-menu > li.kq-active > a { color: var(--kq) !important; }
+  .store-header .main-menu > li > a:hover::after, .store-header .main-menu > li.kq-active > a::after { transform: scaleX(1); }
+}
+.kq-strip { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 8px 0; }
+
+/* Charity-only controls that make no sense in a beauty store */
+.quick-donation__trigger, .quick-donation { display: none !important; }
+
+/* Section headings */
+.s-block__title h2, .s-slider-block__title-right h2 { color: var(--kq-ink); font-weight: 800; }
+.s-block__title h2::after, .s-slider-block__title-right h2::after { content: ""; display: block; width: 56px; height: 3px; border-radius: 3px; margin: 14px auto 0; background: linear-gradient(90deg, var(--kq-pink), var(--kq)); }
+.s-block__title p, .s-slider-block__title-right p { color: var(--kq-mute); margin-top: 12px; }
+
+/* Hero */
+.s-block--main-slider .swiper-slide { background-color: var(--kq-deep); }
+.s-block--main-slider h2 { color: #fff !important; font-weight: 800; line-height: 1.3 !important; text-shadow: 0 2px 18px rgba(44, 6, 62, .45); }
+.s-block--main-slider .description { color: #fbeef3 !important; font-size: 1.1rem; line-height: 1.9; text-shadow: 0 1px 10px rgba(44, 6, 62, .5); }
+.s-block--main-slider .btn.btn--primary { background: #fff !important; color: var(--kq) !important; padding-inline: 30px; min-height: 52px; font-weight: 700; }
+
+/* Category cards: tall photos with a label, as on the reference site */
+.s-block--categories .slide--cat-entry { position: relative; display: block; height: 380px; padding: 0 !important; overflow: hidden; border: 0; border-radius: var(--kq-r); box-shadow: var(--kq-sh); text-align: start; }
+.s-block--categories .slide--cat-entry > i { position: absolute; inset: 0; width: 100% !important; height: 100% !important; margin: 0 !important; border-radius: 0; background-size: cover !important; background-position: center; transition: transform .6s; }
+.s-block--categories .slide--cat-entry::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(44, 6, 62, .90) 0%, rgba(44, 6, 62, .45) 34%, transparent 62%); }
+.s-block--categories .slide--cat-entry h2, .s-block--categories .slide--cat-entry span { position: absolute; z-index: 2; inset-inline-start: 22px; margin: 0; }
+.s-block--categories .slide--cat-entry h2 { bottom: 70px; color: #fff !important; font-size: 1.35rem; font-weight: 800; }
+.s-block--categories .slide--cat-entry span { bottom: 22px; color: #fff !important; font-size: .85rem; padding: 7px 18px; border: 1px solid rgba(255, 255, 255, .55); border-radius: 999px; background: rgba(255, 255, 255, .14); transition: background-color .25s, color .25s; }
+.s-block--categories .slide--cat-entry:hover > i { transform: scale(1.06); }
+.s-block--categories .slide--cat-entry:hover span { background: #fff; color: var(--kq) !important; }
+.s-block--categories .swiper-slide { width: 82%; }
+@media (min-width: 640px) { .s-block--categories .swiper-slide { width: 45%; } }
+@media (min-width: 1024px) {
+  .s-block--categories .swiper-wrapper { justify-content: center; }
+  .s-block--categories .swiper-slide { width: calc(25% - 18px) !important; margin-inline: 9px !important; }
+}
+
+/* Product cards */
+.s-product-card-vertical .s-product-card-image, .s-product-card-vertical .s-product-card-image > a { height: auto !important; aspect-ratio: 4 / 5; }
+.s-product-card-vertical .s-product-card-image img { width: 100%; height: 100% !important; object-fit: cover; }
+.s-product-card-entry { border: 1px solid #f0e4ee !important; border-radius: var(--kq-r) !important; overflow: hidden; background: #fff; transition: transform .25s, box-shadow .25s; }
+.s-product-card-entry:hover { transform: translateY(-5px); box-shadow: var(--kq-sh); }
+.s-product-card-image img { transition: transform .5s; }
+.s-product-card-entry:hover .s-product-card-image img { transform: scale(1.04); }
+.s-product-card-promotion-title { background: var(--kq) !important; color: #fff !important; border-radius: 999px !important; }
+.s-product-card-content-title a { color: var(--kq-ink) !important; font-weight: 700; }
+
+/* Wide offer banner */
+.s-block--wide-banner .banner-inner { border-radius: 28px; overflow: hidden; box-shadow: var(--kq-sh); }
+
+/* About */
+.s-block--about-charity { background: linear-gradient(180deg, var(--kq-blush), #fff) !important; }
+.s-block--about-charity h2 { color: var(--kq) !important; font-weight: 800; }
+.s-block--about-charity img { border-radius: 28px !important; box-shadow: var(--kq-sh); max-height: 520px; }
+.s-block--about-charity .grid > div { background: #fff; border: 1px solid #f3e6ee; border-radius: 18px; padding: 16px; box-shadow: 0 6px 20px rgba(59, 0, 86, .05); }
+
+/* Stats band */
+.s-block--statistics > .container > .statistics-list { background: linear-gradient(135deg, var(--kq-soft), var(--kq) 45%, var(--kq-dark)); border-radius: 28px; padding: 34px 20px; box-shadow: 0 20px 46px rgba(97, 24, 124, .28); }
+.s-block--statistics .outer, .s-block--statistics .wrap, .s-block--statistics .inner { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+.s-block--statistics strong, .s-block--statistics .statistics-list p { color: #fff !important; }
+.s-block--statistics strong { font-size: 2.2rem !important; font-weight: 800; }
+.s-block--statistics .icon { color: #fff !important; }
+.s-block--statistics .icon-bg { background: #fff !important; opacity: .16 !important; }
+
+@media (min-width: 1024px) { .s-block--statistics > .container > .statistics-list { grid-template-columns: repeat(3, 1fr); } }
+.s-block--statistics .statistics-list__item, .s-block--statistics .statistics-list__item > *, .s-block--statistics .wrap::before, .s-block--statistics .wrap::after { background: transparent !important; }
+
+/* Footer */
+.store-footer .store-footer__inner { background: var(--kq-deep) !important; border-top: 4px solid var(--kq-pink); }
+.store-footer .store-footer__info-bar { background: #1f042c !important; }
+.store-footer__inner, .store-footer__inner h3, .store-footer__inner p, .store-footer__inner a, .store-footer__inner span, .store-footer__info-bar p { color: #f7eaf1 !important; }
+.store-footer__inner a:hover { color: var(--kq-pink) !important; }
+.store-footer .footer-logo img { background: #fff; border-radius: 16px; padding: 6px; max-height: 92px; }
+
+/* WhatsApp button */
+.kq-wa { position: fixed; z-index: 40; bottom: 22px; inset-inline-start: 18px; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%; background: #1faa55; color: #fff !important; font-size: 26px; box-shadow: 0 10px 26px rgba(0, 0, 0, .22); }
+.product-single .kq-wa { bottom: 96px; }
+
+@media (max-width: 639px) {
+  .s-block--categories .slide--cat-entry { height: 320px; }
+  .s-block--statistics > .container > .statistics-list { grid-template-columns: 1fr 1fr; padding: 20px 8px; }
+  .s-block--statistics strong { font-size: 1.5rem !important; }
+  .store-header .navbar-brand img { height: 52px !important; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
