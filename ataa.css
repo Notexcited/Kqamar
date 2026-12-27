@@ -1,21 +1,21 @@
-/* Ataa theme: pink buttons */
+/* Ataa theme: cyan buttons */
 .btn.btn--primary,
 .s-button-primary:not(.tab-trigger) {
-  background-color: #E91E63 !important;
-  border-color: #E91E63 !important;
-  color: #ffffff !important;
+  background-color: #00BCD4 !important;
+  border-color: #00BCD4 !important;
+  color: #06282D !important;
 }
 .btn.btn--outline-primary,
 .s-button-primary-outline {
   background-color: transparent !important;
-  border-color: #E91E63 !important;
-  color: #E91E63 !important;
+  border-color: #00BCD4 !important;
+  color: #007A8A !important;
 }
 .btn.btn--primary:hover,
 .s-button-primary:not(.tab-trigger):hover,
 .btn.btn--outline-primary:hover,
 .s-button-primary-outline:hover {
-  background-color: #C2185B !important;
-  border-color: #C2185B !important;
-  color: #ffffff !important;
+  background-color: #26D4EA !important;
+  border-color: #26D4EA !important;
+  color: #06282D !important;
 }
