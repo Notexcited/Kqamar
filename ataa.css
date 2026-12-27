@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Gulzar&display=swap");
 /* Khaltat Qamar - Ataa theme, following the Nov 2026 brand guidelines.
    Pink #ED9AC2, light pink #FCE3EE, cream #FFF5E9, lime #EDF2CE, lilac #E5DAEB, peach #FDD4B0.
    Dark plum is ours: white on the brand pink is only 2.1:1, plum on it is readable. */
@@ -36,7 +35,7 @@ body { color: var(--kq-ink); }
   .store-header .main-menu > li > a:hover::after, .store-header .main-menu > li.kq-active > a::after { transform: scaleX(1); }
   .kq-parent > a > span::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-inline-start: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-3px); }
   .kq-parent > .kq-sub { position: absolute; z-index: 50; top: 100%; inset-inline-start: 0; min-width: 220px; margin: 0; padding: 8px; list-style: none; background: #fff; border: 1px solid var(--kq-blush); border-radius: 18px; box-shadow: var(--kq-sh); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .2s, transform .2s, visibility .2s; }
-  .kq-parent:hover > .kq-sub, .kq-parent:focus-within > .kq-sub, .kq-parent.kq-open > .kq-sub { opacity: 1; visibility: visible; transform: none; }
+  .kq-parent:hover > .kq-sub, .kq-parent:has(.kq-sub a:focus-visible) > .kq-sub, .kq-parent.kq-open > .kq-sub { opacity: 1; visibility: visible; transform: none; }
   .kq-sub a { display: block; padding: 11px 16px; border-radius: 12px; color: var(--kq-ink) !important; }
   .kq-sub a:hover { background: var(--kq-blush); }
 }
@@ -117,6 +116,7 @@ body { color: var(--kq-ink); }
 
 /* Footer */
 .store-footer .store-footer__inner { background: var(--kq) !important; }
+.store-footer .store-footer__info-bar p, .store-footer .store-footer__info-bar p.text-gray-400 { color: var(--kq-ink) !important; }
 .store-footer .store-footer__info-bar { background: var(--kq-blush) !important; }
 .store-footer__inner, .store-footer__inner h3, .store-footer__inner p, .store-footer__inner a, .store-footer__inner span, .store-footer__info-bar p, .store-footer__info-bar p *, .store-footer__info-bar a { color: var(--kq-ink) !important; }
 .store-footer__inner a:hover { text-decoration: underline; }

@@ -4,6 +4,12 @@
   style.id = 'kqamar-ataa-css';
   document.head.appendChild(style);
 
+  // Brand fonts, loaded on their own so they never hold up the styling.
+  var fonts = document.createElement('link');
+  fonts.rel = 'stylesheet';
+  fonts.href = 'https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Gulzar&display=swap';
+  document.head.appendChild(fonts);
+
   // Loads a file from GitHub, showing the last saved copy straight away.
   function load(file, use) {
     var key = 'kqamar:' + file, last = null;
