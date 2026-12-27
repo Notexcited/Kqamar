@@ -158,3 +158,10 @@ body { color: var(--kq-ink); }
 .product-entry--vertical .product-entry__image img { width: 100%; height: 100% !important; object-fit: cover; }
 .product-entry--vertical .product-entry__title, .product-entry--vertical .product-entry__title a { color: var(--kq-ink); font-weight: 700; }
 .product-entry--vertical .add-to-cart-conatiner { padding: 0 14px 14px; }
+
+/* Phone menu panel: always white */
+@media (max-width: 1023px) {
+  .side-panel--mobile-menu, .side-panel--mobile-menu .inner, .side-panel--mobile-menu .main-menu, .side-panel--mobile-menu .main-menu a, .side-panel--mobile-menu .main-menu li { background-color: #fff !important; }
+  .side-panel--mobile-menu .menu-fixed-bar { background: var(--kq-blush) !important; }
+  .side-panel--mobile-menu, .side-panel--mobile-menu button, .side-panel--mobile-menu span { color: var(--kq-ink) !important; }
+}
