@@ -129,3 +129,12 @@ body { color: var(--kq-ink); }
 /* Royal bundle banner: swaps the tall product photo for the wide version */
 .s-block--wide-banner [style*="d20c2b9d"] { background-image: url("https://raw.githubusercontent.com/Notexcited/Kqamar/main/images/banner-royal.jpg") !important; background-size: cover !important; }
 .s-block--wide-banner img[src*="d20c2b9d"] { content: url("https://raw.githubusercontent.com/Notexcited/Kqamar/main/images/banner-royal.jpg"); }
+
+/* Ataa's own product card */
+.product-entry--vertical { border: 1px solid #f0e4ee; border-radius: var(--kq-r) !important; overflow: hidden; background: #fff; transition: transform .25s, box-shadow .25s; }
+.product-entry--vertical:hover { transform: translateY(-5px); box-shadow: var(--kq-sh); }
+.product-entry--vertical .product-entry__image { width: 100%; height: auto !important; max-height: none !important; aspect-ratio: 4 / 5; border-radius: 0; }
+.product-entry--vertical .product-entry__image > a { display: block; height: 100%; }
+.product-entry--vertical .product-entry__image img { width: 100%; height: 100% !important; object-fit: cover; }
+.product-entry--vertical .product-entry__title, .product-entry--vertical .product-entry__title a { color: var(--kq-ink); font-weight: 700; }
+.product-entry--vertical .add-to-cart-conatiner { padding: 0 14px 14px; }
