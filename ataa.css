@@ -66,7 +66,7 @@ body { color: var(--kq-ink); }
 }
 
 /* Product cards */
-.s-product-card-entry:not(.s-product-card-horizontal):not(.s-product-card-full-image) .s-product-card-image { height: auto !important; aspect-ratio: 4 / 5; }
+.s-product-card-entry:not(.s-product-card-horizontal):not(.s-product-card-full-image) .s-product-card-image { height: auto !important; max-height: none !important; aspect-ratio: 4 / 5; }
 
 .s-product-card-entry:not(.s-product-card-horizontal) .s-product-card-image > a { height: 100% !important; }
 .s-product-card-entry:not(.s-product-card-horizontal) .s-product-card-image img { width: 100%; height: 100% !important; object-fit: cover; }
