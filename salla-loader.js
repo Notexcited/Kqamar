@@ -27,19 +27,58 @@
   }
 
   // Text and links only: the data file cannot run code or link to other sites.
+  function link(it) {
+    if (!/^\/(?!\/)/.test(it.href || '')) return null;
+    var a = document.createElement('a'), s = document.createElement('span');
+    a.href = it.href;
+    s.textContent = it.label;
+    a.appendChild(s);
+    return a;
+  }
   function menu(items) {
     var ul = document.querySelector('.store-header .main-menu');
     if (!ul || !Array.isArray(items)) return;
     ul.textContent = '';
     items.forEach(function (it) {
-      if (!/^\/(?!\/)/.test(it.href || '')) return;
-      var li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('span');
+      var a = link(it), li = document.createElement('li'), here;
+      if (!a) return;
       li.className = 'root-level';
-      a.href = it.href;
-      s.textContent = it.label;
-      a.appendChild(s); li.appendChild(a); ul.appendChild(li);
-      if (it.href.indexOf('#') < 0 && a.pathname === location.pathname) li.className += ' kq-active';
+      li.appendChild(a);
+      here = it.href.indexOf('#') < 0 && a.pathname === location.pathname;
+      if (Array.isArray(it.children) && it.children.length) {
+        var sub = document.createElement('ul');
+        sub.className = 'kq-sub';
+        it.children.forEach(function (c) {
+          var ca = link(c), cl = document.createElement('li');
+          if (!ca) return;
+          if (ca.pathname === location.pathname) here = true;
+          cl.appendChild(ca);
+          sub.appendChild(cl);
+        });
+        li.className += ' kq-parent';
+        li.appendChild(sub);
+        // The parent only opens its list; the choices are inside it.
+        a.setAttribute('role', 'button');
+        a.setAttribute('aria-haspopup', 'true');
+        a.setAttribute('aria-expanded', 'false');
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          a.setAttribute('aria-expanded', String(li.classList.toggle('kq-open')));
+        });
+      }
+      if (here) li.className += ' kq-active';
+      ul.appendChild(li);
     });
+  }
+
+  // Marks a section so that a menu link such as /#kq-about can jump to it.
+  function anchor(id, selector) {
+    var el = document.querySelector(selector);
+    if (!el || document.getElementById(id)) return;
+    var mark = document.createElement('span');
+    mark.id = id;
+    el.insertBefore(mark, el.firstChild);
+    if (location.hash === '#' + id) mark.scrollIntoView();
   }
 
   var words = {};
@@ -55,13 +94,8 @@
     menu(cfg.nav);
     words = cfg.words || {};
     reword(document.body);
-    var about = document.querySelector('.s-block--about-charity');
-    if (about && !document.getElementById('kq-about')) {
-      var mark = document.createElement('span');
-      mark.id = 'kq-about';
-      about.insertBefore(mark, about.firstChild);
-      if (location.hash === '#kq-about') mark.scrollIntoView();
-    }
+    anchor('kq-about', '.s-block--about-charity');
+    anchor('kq-contact', '.store-footer');
     var bar = document.querySelector('.store-header .top-nav-inner');
     if (bar && cfg.strip) {
       var strip = bar.querySelector('.kq-strip') || bar.insertBefore(document.createElement('div'), bar.firstChild);
