@@ -23,7 +23,7 @@ body { color: var(--kq-ink); }
 /* Header: purple strip, white bar, underlined menu */
 .store-header .top-nav { background: var(--kq) !important; color: #fff; position: relative; margin: 0; }
 .store-header { padding: 0; }
-.store-header .top-nav::before { content: ""; position: absolute; inset: 0 -100vw; background: var(--kq); z-index: -1; }
+.store-header .top-nav { box-shadow: 0 0 0 100vmax var(--kq); clip-path: inset(0 -100vmax); }
 .store-header .top-nav, .store-header .top-nav a, .store-header .top-nav button, .store-header .top-nav span { color: #fff !important; }
 .store-header .main-nav .main-nav__inner { background: #fff !important; color: var(--kq-ink) !important; border-radius: 0 0 20px 20px; box-shadow: 0 10px 30px rgba(59, 0, 86, .08); }
 .store-header .navbar-brand img { height: 64px !important; width: auto; }
@@ -66,8 +66,10 @@ body { color: var(--kq-ink); }
 }
 
 /* Product cards */
-.s-product-card-vertical .s-product-card-image, .s-product-card-vertical .s-product-card-image > a { height: auto !important; aspect-ratio: 4 / 5; }
-.s-product-card-vertical .s-product-card-image img { width: 100%; height: 100% !important; object-fit: cover; }
+.s-product-card-entry:not(.s-product-card-horizontal):not(.s-product-card-full-image) .s-product-card-image { height: auto !important; aspect-ratio: 4 / 5; }
+
+.s-product-card-entry:not(.s-product-card-horizontal) .s-product-card-image > a { height: 100% !important; }
+.s-product-card-entry:not(.s-product-card-horizontal) .s-product-card-image img { width: 100%; height: 100% !important; object-fit: cover; }
 .s-product-card-entry { border: 1px solid #f0e4ee !important; border-radius: var(--kq-r) !important; overflow: hidden; background: #fff; transition: transform .25s, box-shadow .25s; }
 .s-product-card-entry:hover { transform: translateY(-5px); box-shadow: var(--kq-sh); }
 .s-product-card-image img { transition: transform .5s; }
@@ -92,8 +94,7 @@ body { color: var(--kq-ink); }
 .s-block--statistics .icon { color: #fff !important; }
 .s-block--statistics .icon-bg { background: #fff !important; opacity: .16 !important; }
 
-@media (min-width: 1024px) { .s-block--statistics > .container > .statistics-list { grid-template-columns: repeat(3, 1fr); } }
-.s-block--statistics .statistics-list__item, .s-block--statistics .statistics-list__item > *, .s-block--statistics .wrap::before, .s-block--statistics .wrap::after { background: transparent !important; }
+.s-block--statistics .statistics-list__item, .s-block--statistics .statistics-list__item > *, .s-block--statistics .wrap::before, .s-block--statistics .wrap::after { background: transparent !important; border-color: transparent !important; min-width: 0; }
 
 /* Footer */
 .store-footer .store-footer__inner { background: var(--kq-deep) !important; border-top: 4px solid var(--kq-pink); }
@@ -113,3 +114,16 @@ body { color: var(--kq-ink); }
   .store-header .navbar-brand img { height: 52px !important; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+/* Wide banners, built from the client's product photos. Delete a rule to go back to the image set in Salla. */
+.s-block--main-slider .swiper-slide[data-swiper-slide-index="0"] .swiper-lazy { background-image: url("https://raw.githubusercontent.com/Notexcited/Kqamar/main/images/hero-main.jpg") !important; }
+.s-block--main-slider .swiper-slide[data-swiper-slide-index="1"] .swiper-lazy { background-image: url("https://raw.githubusercontent.com/Notexcited/Kqamar/main/images/hero-bundle.jpg") !important; }
+.s-block--main-slider .swiper-lazy { background-size: cover !important; background-position: center !important; }
+.s-block--main-slider .swiper-lazy::before, .s-block--main-slider .swiper-lazy::after { opacity: 0 !important; }
+@media (max-width: 1023px) {
+  .s-block--main-slider .swiper-slide[data-swiper-slide-index="1"] .swiper-lazy { background-position: 22% center !important; }
+  .s-block--main-slider .swiper-slide[data-swiper-slide-index="1"] .swiper-lazy::after { opacity: 1 !important; background: linear-gradient(to top, rgba(44, 6, 62, .88), rgba(44, 6, 62, .35)) !important; }
+}
+/* Royal bundle banner: swaps the tall product photo for the wide version */
+.s-block--wide-banner [style*="d20c2b9d"] { background-image: url("https://raw.githubusercontent.com/Notexcited/Kqamar/main/images/banner-royal.jpg") !important; background-size: cover !important; }
+.s-block--wide-banner img[src*="d20c2b9d"] { content: url("https://raw.githubusercontent.com/Notexcited/Kqamar/main/images/banner-royal.jpg"); }
