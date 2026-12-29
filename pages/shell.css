@@ -1,0 +1,13 @@
+/* Header and footer used only when Salla shows the page on its own */
+.kp-top { background: var(--p); text-align: center; font-size: 13px; padding: 9px 16px; }
+.kp-bar { position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, .96); box-shadow: 0 8px 26px rgba(74, 29, 53, .08); }
+.kp-bar > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 26px; padding: 12px 0; }
+.kp-bar img { width: 170px; }
+.kp-bar nav { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.kp-bar nav a { padding: 8px 12px; font-weight: 500; border-radius: 999px; transition: background-color .2s; }
+.kp-bar nav a:hover, .kp-bar nav a[aria-current] { background: var(--lp); }
+@media (max-width: 859px) { .kp-bar > div { justify-content: center; } .kp-bar nav { justify-content: center; font-size: .86rem; } .kp-bar nav a { padding: 6px 9px; } .kp-bar img { width: 150px; } }
+.kp-foot { background: var(--p); padding: 48px 0 40px; text-align: center; }
+.kp-foot img { width: 220px; margin: 0 auto 18px; }
+.kp-foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin-top: 16px; }
+.kp-foot nav a:hover { text-decoration: underline; }

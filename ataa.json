@@ -8,7 +8,21 @@
     },
     {
       "label": "من نحن",
-      "href": "/#kq-about"
+      "href": "/?kq=about",
+      "children": [
+        {
+          "label": "عن خلطات قمر",
+          "href": "/?kq=about"
+        },
+        {
+          "label": "رؤيتنا ورسالتنا",
+          "href": "/?kq=vision"
+        },
+        {
+          "label": "روتين العناية الأسبوعي",
+          "href": "/?kq=routine"
+        }
+      ]
     },
     {
       "label": "المنتجات",
@@ -30,7 +44,7 @@
     },
     {
       "label": "تواصل معنا",
-      "href": "/#kq-contact"
+      "href": "/?kq=contact"
     }
   ],
   "words": {
@@ -43,5 +57,23 @@
     "تبرع الآن": "اشتري الآن",
     "تبرع الان": "اشتري الآن",
     "عن الجمعية": "عن خلطات قمر"
+  },
+  "pages": {
+    "about": {
+      "title": "عن خلطات قمر",
+      "href": "/?kq=about"
+    },
+    "vision": {
+      "title": "رؤيتنا ورسالتنا",
+      "href": "/?kq=vision"
+    },
+    "routine": {
+      "title": "روتين العناية الأسبوعي",
+      "href": "/?kq=routine"
+    },
+    "contact": {
+      "title": "تواصلي معنا",
+      "href": "/?kq=contact"
+    }
   }
 }
