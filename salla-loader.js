@@ -242,15 +242,29 @@
   try { window.salla.event.on('cart::item.added', cartHop); } catch (e) {}
 
   load('ataa.css', function (css) { style.textContent = css; });
-  if (pageName) {
-    var pageStyle = document.createElement('style');
-    document.head.appendChild(pageStyle);
-    load('pages/pages.css', function (css) { pageStyle.textContent = css; });
+  function pageStyles() {
+    if (document.getElementById('kqamar-pages-css')) return;
+    var el = document.createElement('style');
+    el.id = 'kqamar-pages-css';
+    document.head.appendChild(el);
+    load('pages/pages.css', function (css) { el.textContent = css; });
   }
+  if (pageName) pageStyles();
+
   ready(function () {
     load('ataa.json', function (text) {
       var cfg;
       try { cfg = JSON.parse(text); apply(cfg); } catch (e) { return; }
+      // Brand pages saved in Salla itself: style them and link them to each other.
+      var saved = !pageName && document.querySelector('.kp');
+      if (saved) {
+        document.documentElement.classList.add('kq-saved');
+        pageStyles();
+        saved.querySelectorAll('a[href*="?kq="]').forEach(function (a) {
+          var to = (cfg.pages || {})[a.getAttribute('href').split('?kq=')[1]];
+          if (to && /^\/(?!\/)/.test(to.href)) a.href = home() + to.href;
+        });
+      }
       if (pageName && (cfg.pages || {})[pageName]) load('pages/src/' + pageName + '.html', function (html) { showPage(html, cfg); });
     });
     lively(document.body);
