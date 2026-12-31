@@ -254,3 +254,21 @@ html { scroll-behavior: smooth; }
 .kq-saved .store-footer { margin-top: 0 !important; }
 .kq-saved .kp img { margin: 0 !important; border-radius: 0 !important; }
 .kq-saved .kp .kp-hero img { margin: 0 auto 18px !important; }
+
+/* Product photos: one fixed shape for every card, 10% shorter than before */
+.product-entry--vertical .product-entry__image,
+.s-product-card-entry:not(.s-product-card-horizontal):not(.s-product-card-full-image) .s-product-card-image {
+  position: relative; flex: none !important; height: auto !important; min-height: 0 !important; max-height: none !important; aspect-ratio: 8 / 9 !important; overflow: hidden;
+}
+.product-entry--vertical .product-entry__image > a,
+.s-product-card-entry:not(.s-product-card-horizontal):not(.s-product-card-full-image) .s-product-card-image > a { position: absolute !important; inset: 0; width: 100%; height: 100% !important; }
+/* The small zoom trims stray white edges in some photos */
+.product-entry--vertical .product-entry__image > a > img,
+.s-product-card-entry:not(.s-product-card-horizontal):not(.s-product-card-full-image) .s-product-card-image > a > img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none; object-fit: cover !important; transform: scale(1.05); }
+@media (hover: hover) {
+  .product-entry--vertical:hover .product-entry__image > a > img, .s-product-card-entry:hover .s-product-card-image > a > img { transform: scale(1.1) !important; }
+}
+@media (hover: none) {
+  .kq-focus .product-entry__image > a > img, .kq-focus .s-product-card-image > a > img { transform: scale(1.1) !important; }
+}
+.promotion-badge-wrap .promotion-badge { background: var(--kq) !important; color: var(--kq-ink) !important; border-radius: 999px !important; font-weight: 600; }
