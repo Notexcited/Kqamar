@@ -94,3 +94,12 @@
     html:not(.kq-live) .kp-rise { animation: kp-up linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
   }
 }
+
+/* Long text pages, such as the returns policy */
+.kp .kp-doc { max-width: 820px; }
+.kp .kp-doc h2 { margin: 40px 0 14px; }
+.kp .kp-doc h2:first-child { margin-top: 0; }
+.kp .kp-doc p { margin: 0 0 14px; line-height: 2; }
+.kp .kp-doc ul { list-style: disc; margin: 0 0 14px; padding-inline-start: 1.4em; }
+.kp .kp-doc li { display: list-item; list-style: disc outside; margin: 0 0 10px; line-height: 2; }
+.kp .kp-doc li::marker { color: #ed9ac2; }

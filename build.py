@@ -10,6 +10,8 @@ root = pathlib.Path(__file__).parent
 pages = json.loads((root / 'ataa.json').read_text())['pages']
 (root / 'pages/dist').mkdir(exist_ok=True)
 for name in pages:
+    if 'instead_of' in pages[name]:  # already exists as a page in Salla
+        continue
     body = (root / f'pages/src/{name}.html').read_text()
     # Links between the pages keep the ?kq= form; the store script points them at the real pages.
     body = re.sub(r'\{\{(\w+)\}\}', lambda m: CDN + 'images' if m[1] == 'img' else f'/?kq={m[1]}', body)

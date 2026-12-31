@@ -104,6 +104,33 @@
     if (location.hash === '#' + id) mark.scrollIntoView();
   }
 
+  // Salla writes some links (footer, products, breadcrumbs) with the store's live address, which
+  // leaves the preview and opens the live theme. Point them back at the theme being viewed.
+  var conf = {};
+  function stay(a) {
+    if (!a || !a.href || !/^https?:$/.test(a.protocol)) return;
+    var base = home(), to = a.host + a.pathname, path = null;
+    [base.replace(/^https?:\/\//, '')].concat(conf.store || []).forEach(function (s) {
+      if (path === null && (to === s || to.indexOf(s + '/') === 0)) path = to.slice(s.length);
+    });
+    if (path === null || /^\/(checkout|login|logout|payment)/.test(path)) return;
+    Object.keys(conf.pages || {}).forEach(function (k) {
+      var p = conf.pages[k];
+      if (p.instead_of && path.split('/').pop() === p.instead_of && /^\/(?!\/)/.test(p.href)) path = p.href;
+    });
+    var url = base + path.replace(/%25/g, '%') + (path.indexOf('?') < 0 ? a.search : '') + a.hash;
+    if (a.href !== url) a.href = url;
+  }
+  ['pointerdown', 'focusin', 'click', 'auxclick'].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      (e.composedPath ? e.composedPath() : [e.target]).some(function (n) {
+        if (n.nodeName !== 'A') return false;
+        stay(n);
+        return true;
+      });
+    }, true);
+  });
+
   var words = {};
   function reword(root) {
     var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, t;
@@ -114,6 +141,8 @@
   }
 
   function apply(cfg) {
+    conf = cfg;
+    document.querySelectorAll('a[href]').forEach(stay);
     menu(cfg.nav);
     words = cfg.words || {};
     reword(document.body);

@@ -76,6 +76,15 @@
     "contact": {
       "title": "تواصل معنا",
       "href": "/?kq=contact"
+    },
+    "returns": {
+      "title": "سياسة الاستبدال والاسترجاع",
+      "href": "/?kq=returns",
+      "instead_of": "page-1135296424"
     }
-  }
+  },
+  "store": [
+    "kqamar.com",
+    "salla.sa/gmalk-731-fi7g"
+  ]
 }
