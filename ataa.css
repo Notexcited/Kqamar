@@ -272,3 +272,6 @@ html { scroll-behavior: smooth; }
   .kq-focus .product-entry__image > a > img, .kq-focus .s-product-card-image > a > img { transform: scale(1.1) !important; }
 }
 .promotion-badge-wrap .promotion-badge { background: var(--kq) !important; color: var(--kq-ink) !important; border-radius: 999px !important; font-weight: 600; }
+
+/* Slogan on two lines: the title in Salla has one normal space, before the second half, and this breaks only there */
+.s-block--main-slider .swiper-slide[data-swiper-slide-index="0"] h2 { width: min-content; max-width: 100%; margin-inline: auto; line-height: 1.75 !important; }
