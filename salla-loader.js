@@ -131,7 +131,7 @@
       wa.href = 'https://wa.me/' + cfg.whatsapp;
       wa.target = '_blank';
       wa.rel = 'noopener';
-      wa.setAttribute('aria-label', 'تواصلي معنا عبر واتساب');
+      wa.setAttribute('aria-label', 'تواصل معنا عبر واتساب');
     }
   }
 
