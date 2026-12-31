@@ -50,9 +50,9 @@
 .kp-quote p { font-size: clamp(1.1rem, 2.1vw, 1.4rem); line-height: 2.1; margin-top: 18px; text-wrap: pretty; }
 
 /* Weekly routine */
-.kp-days { display: grid; gap: 52px 18px; margin-top: 40px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.kp-day { position: relative; height: 100%; padding: 46px 20px 24px; border-radius: 24px; background: var(--tint); text-align: center; transition: transform .3s, box-shadow .3s; }
-.kp-day h3 { position: absolute; inset: -34px 0 auto; font-family: "Gulzar", serif; font-size: 1.7rem; font-weight: 400; line-height: 2.1; }
+.kp-days { display: grid; gap: 88px 18px; margin-top: 56px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.kp-day { position: relative; height: 100%; padding: 28px 20px 26px; border-radius: 24px; background: var(--tint); text-align: center; transition: transform .3s, box-shadow .3s; }
+.kp-day h3 { position: absolute; inset: auto 0 calc(100% + 6px); font-family: "Gulzar", serif; font-size: 1.7rem; font-weight: 400; line-height: 2.1; }
 .kp-day li + li::before { content: "+"; display: block; line-height: 1.5; color: var(--mute); }
 .kp-day small { display: block; margin-top: 8px; font-size: .84rem; color: var(--mute); }
 .kp-prod { display: block; height: 100%; overflow: hidden; border-radius: 24px; background: var(--tint); transition: transform .3s, box-shadow .3s; }

@@ -15,5 +15,5 @@ for name in pages:
     body = re.sub(r'\{\{(\w+)\}\}', lambda m: CDN + 'images' if m[1] == 'img' else f'/?kq={m[1]}', body)
     body = re.sub(r'>\s+<', '><', body).strip()
     (root / f'pages/dist/{name}.html').write_text(
-        f'<style>@import url("{CDN}pages/pages.css?v=1");</style><div class="kp">{body}</div>\n')
+        f'<style>@import url("{CDN}pages/pages.css?v=2");</style><div class="kp">{body}</div>\n')
     print(name, len(body))
