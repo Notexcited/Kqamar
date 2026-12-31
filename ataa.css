@@ -276,3 +276,8 @@ html { scroll-behavior: smooth; }
 /* Slogan on one line at every screen size */
 .s-block--main-slider .swiper-slide[data-swiper-slide-index="0"] h2 { width: max-content; max-width: none; margin-inline: auto; white-space: nowrap; font-size: clamp(1.4rem, 8vw, 3.5rem) !important; }
 @media (min-width: 1024px) and (max-width: 1279px) { .s-block--main-slider .swiper-slide[data-swiper-slide-index="0"] h2 { font-size: 2.7rem !important; } }
+
+/* The footer's policy link opens the live theme until the store script that corrects it (version 6) is in place.
+   Until then it is hidden, and the main menu holds the working link. */
+html:not(.kq-stay) .store-footer a[href*="page-1135296424"] { display: none !important; }
+html:not(.kq-stay) .store-footer div:has(> salla-menu a[href*="page-1135296424"]) { display: none !important; }

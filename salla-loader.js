@@ -142,6 +142,7 @@
 
   function apply(cfg) {
     conf = cfg;
+    document.documentElement.classList.add('kq-stay');
     document.querySelectorAll('a[href]').forEach(stay);
     menu(cfg.nav);
     words = cfg.words || {};
@@ -298,7 +299,7 @@
     });
     lively(document.body);
     new MutationObserver(function (list) {
-      list.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { reword(n); lively(n); } }); });
+      list.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { reword(n); lively(n); if (n.matches('a[href]')) stay(n); n.querySelectorAll('a[href]').forEach(stay); } }); });
     }).observe(document.body, { childList: true, subtree: true });
   });
 })();
