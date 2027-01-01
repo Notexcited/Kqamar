@@ -116,3 +116,8 @@
 .kp-bundles .kp-prod p + em { margin-top: 16px; }
 /* Four bundles: two rows of two on wide screens */
 @media (min-width: 800px) { .kp-bundles { max-width: 760px; margin-inline: auto; } }
+.kp-seal { display: flex; align-items: center; justify-content: center; gap: 16px; width: fit-content; max-width: 100%; margin: 0 auto 36px; padding: 16px 32px; border: 1.5px solid var(--gold); border-radius: 24px; background: var(--cream); text-align: start; }
+.kp-seal svg { flex: none; width: 44px; height: 44px; fill: none; stroke: var(--gold); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.kp-seal strong { display: block; font-size: 1.25rem; font-weight: 600; line-height: 1.6; }
+.kp-seal span { display: block; font-size: .92rem; color: var(--mute); }
+@media (max-width: 560px) { .kp-seal { padding: 14px 20px; gap: 12px; } .kp-seal strong { font-size: 1.1rem; white-space: nowrap; } }
