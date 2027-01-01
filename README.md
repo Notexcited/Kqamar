@@ -12,3 +12,7 @@ Styling and brand pages for the Ataa theme on the Salla store.
 After creating the info pages in Salla, put their links in `pages` and `nav` in `ataa.json`.
 
 This repo is public: never put passwords, keys or customer data in it.
+
+## Before publishing Ataa
+
+- Home page card "البكجات" (section 1432466217) links to the preview address `https://salla.design/gmalk-731-fi7g?kq=bundles`. Change it to `https://kqamar.com/?kq=bundles`, or to a real category if one is created in Salla.
