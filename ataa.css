@@ -281,3 +281,8 @@ html { scroll-behavior: smooth; }
    Until then it is hidden, and the main menu holds the working link. */
 html:not(.kq-stay) .store-footer a[href*="page-1135296424"] { display: none !important; }
 html:not(.kq-stay) .store-footer div:has(> salla-menu a[href*="page-1135296424"]) { display: none !important; }
+
+/* Home page bundles section (Salla section 855614492): the same seal as the bundles page */
+section[component-id="855614492"] .s-block__title > :first-child::after { content: "خلطات طبيعية ومرخصة"; display: block; width: fit-content; max-width: 100%; margin: 22px auto 0; padding: 12px 64px 12px 28px; border: 1.5px solid var(--kq-gold); border-radius: 20px; color: var(--kq-ink); font-size: 1.2rem; font-weight: 600; line-height: 1.7; text-align: center;
+  background: var(--kq-cream, #fff5e9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23c29a43' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 5l16 6v12c0 10-7 17-16 20C15 40 8 33 8 23V11z'/%3E%3Cpath d='M16 24l6 6 11-12'/%3E%3C/svg%3E") no-repeat right 20px center / 34px 34px; }
+@media (max-width: 560px) { section[component-id="855614492"] .s-block__title > :first-child::after { font-size: 1.05rem; padding: 10px 56px 10px 22px; background-position: right 16px center; background-size: 30px 30px; } }
