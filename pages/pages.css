@@ -114,3 +114,5 @@
 .kp-bundles .kp-prod p { padding: 0 20px; font-size: .95rem; }
 .kp-bundles .kp-prod em { align-self: center; margin: auto 0 22px; padding: 8px 22px; border-radius: 999px; background: #fff; font-style: normal; font-weight: 600; }
 .kp-bundles .kp-prod p + em { margin-top: 16px; }
+/* Four bundles: two rows of two on wide screens */
+@media (min-width: 800px) { .kp-bundles { max-width: 760px; margin-inline: auto; } }
