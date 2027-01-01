@@ -121,3 +121,6 @@
 .kp-seal strong { display: block; font-size: 1.25rem; font-weight: 600; line-height: 1.6; }
 .kp-seal span { display: block; font-size: .92rem; color: var(--mute); }
 @media (max-width: 560px) { .kp-seal { padding: 14px 20px; gap: 12px; } .kp-seal strong { font-size: 1.1rem; white-space: nowrap; } }
+.kp-promise { max-width: 860px; margin-inline: auto; padding: clamp(32px, 5vw, 56px) clamp(22px, 5vw, 64px); border-radius: 32px; background: var(--lp); outline: 1.5px solid var(--gold); outline-offset: -12px; }
+.kp-promise p { margin-top: 20px; font-size: clamp(1.02rem, 1.6vw, 1.2rem); line-height: 2.1; text-wrap: pretty; }
+@media (max-width: 560px) { .kp-promise { padding: 36px 30px; outline-offset: -9px; } }
