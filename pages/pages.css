@@ -103,3 +103,5 @@
 .kp .kp-doc ul { list-style: disc; margin: 0 0 14px; padding-inline-start: 1.4em; }
 .kp .kp-doc li { display: list-item; list-style: disc outside; margin: 0 0 10px; line-height: 2; }
 .kp .kp-doc li::marker { color: #ed9ac2; }
+
+.kp-begin { margin-top: clamp(48px, 7vw, 84px); }
